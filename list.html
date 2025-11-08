@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Hello Vue Forms</title>
+    <title>Hello Vue List</title>
     <!-- script where vue library is located -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
@@ -10,43 +10,50 @@
 <body>
 
 <div id="app">
+    <h1>Task List</h1>
+    <h2>Enter new task</h2>
 
-    <h1>Enter your name:</h1>
+    <label for="todotask">Please enter your task to-do:</label>
+    <input type="text" id="todotask" v-model="newTask">
+    <br>
+    <button v-on:click="addTask">Add Task</button>
 
-    <label for="nameInput">Please enter your name: </label>
-<!-- 2 way data binding is a feature that vue has. It allows to bind data in this case an input.
-    If the input data changes, the variable that represent the data will also change, Therefore, the data
-    that the variable is showing will also update and viceversa-->
+    <!--v-for directive allows to iterate over a reactive variable in the template.
+    the syntax is like a foreach in java or a for loop in python. The difference is that
+    inside the "loop" you display your info as a variable with {{}}.
+    In this case, v-for is telling the template to create li tags for each task in tasklist-->
+    <h2>Task List</h2>
+    <ol>
+        <li v-for="task in tasklist">
+            {{task}}
+        </li>
+    </ol>
 
-<!--    v-model directive allows to implement 2 way data binding. In this case, I have a reactive variable
-        called name, and by declaring v-model="name" in the input. It means the input and my variable name
-        are bind and update everytime my input changes. It's amazing!! no listeners or anything needed-->
-    <input id="nameInput" type="text" v-model="name">
-<!--    Even better, as name is bind with the input, if I display the variable, that view will update
-        if the input changes, awesome! Even if I change the variable in the script, the input will change-->
-
-<!--    v-if allows to place conditional rendering on the template, if the condition is true, render the tag.
-        If not, It will not be created. I can also create another tag with a v-else directive.-->
-    <p v-if="name">Thanks, your name {{name}}</p>
-    <p v-else>Waiting for user input bro.</p>
-
-    <button v-on:click="clearName">Clear name</button>
 </div>
 
 
 <script>
-    const { createApp, ref } = Vue
+    const {createApp, ref} = Vue
 
     createApp({
         setup() {
-            const name = ref("") //Empty string for now.
+            const newTask = ref('')
+            //I can declare reactive arrrays by placing then in the ref function
+            const tasklist = ref(['Wash the dishes', 'Make lunch', 'Cuddling time'])
 
-            function clearName() {
-                name.value = ''
+            //method that adds what is in newTask input to the tasklist array
+            function addTask() {
+                if (newTask.value) {
+                    //be sure to use .value property as an array is still reactive data
+                    tasklist.value.push(newTask.value)
+                    newTask.value = ''
+                }
             }
+
             return {
-                name,
-                clearName
+                tasklist,
+                addTask,
+                newTask
             }
         }
     }).mount("#app")

@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<title>Hello Vue</title>
-	<!-- script where vue librarie is located -->
+	<!-- script where vue library is located -->
 	<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
 </head>
@@ -14,19 +14,20 @@ This div is working right now as a template -->
 <div id="app">
 
 	<h1>Hello Vue!</h1>
-
-	<p>{{ message }} </p>
+    <p>{{ message }} </p>
+	<p>{{ messageWithExclamationPoints }} </p>
 
 <!-- In vue, I can make event handlers with the keyword "v-on:whatever" and use it like an element in a tag
 	In this case, once the user clicks the button, It will call addExclamationPoints function -->
 <button v-on:click="addExclamationPoints">Add exclamation Points</button>
+    <button v-on:click="clearExclamationPoints">Clear Exclamation Points</button>
 </div>
 
 
 <script>
 //Set up vue app
 	//By this syntax I tell js that from the Vue library, I just want the functions createApp and red
-	const {createApp, ref} = Vue 
+	const {createApp, ref, computed} = Vue
 	
 	//Creates the vue app
 	createApp({
@@ -36,30 +37,49 @@ This div is working right now as a template -->
 			// I can define variables and set values with the ref function and return those to the linked HTML (#app)
 			// ref functions allows message to have reactive data
 			//Message is like a container of data which I can't change like a variable (const).
-			const message = ref("Hi!")
-			const count = ref(1)
+			const message = ref("Hi")
+			const count = ref(0)
 			// let count2 = 1 I can also use non-reactive variables for the function.
 
 			function addExclamationPoints(){
 				//If i want to change the data in message, I need to get its value attribute (like an object) instead of changing the whole thing.
 				const maxExclamations = 10
-				const error = "Max number of exclamations reach"
 
 				//Using the data inside count to check if count is less than 10. If true, add exclamation. If not, show error.
 				if (count.value  < maxExclamations){
-					message.value = message.value + '!'
 					count.value ++
 				}else{
-					message.value = error
+					alert("OH no bro, You got into the peak of the peak")
 				}		
 
 			}
+            function clearExclamationPoints(){
+
+                count.value = 0
+
+            }
+            // This const variable will contain a computed property and inside computed
+            // a function is declared and defines its value
+            // A computed property is data that changes depending on other ones, so if one changes,
+            // the computed property will calculate its value.
+            const messageWithExclamationPoints = computed(() => {
+                //I save message.value reactive data to a non reactive container (regular javascript)
+                let computedMessage = message.value
+                //add ! based on count
+                for (let i = 0; i < count.value; i++) {
+                    computedMessage = computedMessage + "!"
+                }
+
+                return computedMessage
+            })
 			//Return the methods I am going to use in the HTML
 			return {
 
 				message,
 				count,
-				addExclamationPoints
+				addExclamationPoints,
+                messageWithExclamationPoints,
+                clearExclamationPoints
 
 			}
 		}

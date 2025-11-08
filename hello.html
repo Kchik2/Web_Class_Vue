@@ -1,10 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <title>Hello Vue</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
+
 <body>
-$END$
+<div id="app">
+    <p v-if="loggedIn">Welcome back, user!</p>
+    <p v-else>Please log in.</p>
+</div>
+
+<script>
+    const app = Vue.createApp({
+        data() {
+            return {
+                loggedIn: false
+            }
+        }
+    }).mount('#app')
+
+</script>
+
 </body>
 </html>

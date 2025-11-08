@@ -1,10 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Hello Vue Forms</title>
+    <!-- script where vue library is located -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
+
 <body>
-$END$
+
+<div id="app">
+
+    <h1>Enter your name:</h1>
+
+    <label for="nameInput">Please enter your name: </label>
+<!-- 2 way data binding is a feature that vue has. It allows to bind data in this case an input.
+    If the input data changes, the variable that represent the data will also change, Therefore, the data
+    that the variable is showing will also update and viceversa-->
+
+<!--    v-model directive allows to implement 2 way data binding. In this case, I have a reactive variable
+        called name, and by declaring v-model="name" in the input. It means the input and my variable name
+        are bind and update everytime my input changes. It's amazing!! no listeners or anything needed-->
+    <input id="nameInput" type="text" v-model="name">
+<!--    Even better, as name is bind with the input, if I display the variable, that view will update
+        if the input changes, awesome! Even if I change the variable in the script, the input will change-->
+
+<!--    v-if allows to place conditional rendering on the template, if the condition is true, render the tag.
+        If not, It will not be created. I can also create another tag with a v-else directive.-->
+    <p v-if="name">Thanks, your name {{name}}</p>
+    <p v-else>Waiting for user input bro.</p>
+
+    <button v-on:click="clearName">Clear name</button>
+</div>
+
+
+<script>
+    const { createApp, ref } = Vue
+
+    createApp({
+        setup() {
+            const name = ref("") //Empty string for now.
+
+            function clearName() {
+                name.value = ''
+            }
+            return {
+                name,
+                clearName
+            }
+        }
+    }).mount("#app")
+</script>
 </body>
 </html>
