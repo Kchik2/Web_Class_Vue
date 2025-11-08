@@ -1,0 +1,7 @@
+As is mentioned in the 5/6 video in the intro to vue week. This error will happen
+because a property was render in the template but was not found as an instance variable.
+Which means that even if the property is declared in the template, on the script it may:
+1. Exist, but is not return in the setup method. Therefore, property needs to be included in return.
+2. Not exist, and needs to be created in the setup method. Therefore, create property and return it.
+
+This error cannot be ignored, as cause data to not be found and lead to bugs and crashes.

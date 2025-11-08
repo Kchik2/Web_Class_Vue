@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Hello Vue</title>
+	<!-- script where vue librarie is located -->
+	<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+</head>
+
+<body>
+<!-- vue will manage all the html in this div.
+This div is working right now as a template -->
+<div id="app">
+
+	<h1>Hello Vue!</h1>
+
+	<p>{{ message }} </p>
+
+<!-- In vue, I can make event handlers with the keyword "v-on:whatever" and use it like an element in a tag
+	In this case, once the user clicks the button, It will call addExclamationPoints function -->
+<button v-on:click="addExclamationPoints">Add exclamation Points</button>
+</div>
+
+
+<script>
+//Set up vue app
+	//By this syntax I tell js that from the Vue library, I just want the functions createApp and red
+	const {createApp, ref} = Vue 
+	
+	//Creates the vue app
+	createApp({
+
+		setup(){
+			// define things the vue app needs here.
+			// I can define variables and set values with the ref function and return those to the linked HTML (#app)
+			// ref functions allows message to have reactive data
+			//Message is like a container of data which I can't change like a variable (const).
+			const message = ref("Hi!")
+			const count = ref(1)
+			// let count2 = 1 I can also use non-reactive variables for the function.
+
+			function addExclamationPoints(){
+				//If i want to change the data in message, I need to get its value attribute (like an object) instead of changing the whole thing.
+				const maxExclamations = 10
+				const error = "Max number of exclamations reach"
+
+				//Using the data inside count to check if count is less than 10. If true, add exclamation. If not, show error.
+				if (count.value  < maxExclamations){
+					message.value = message.value + '!'
+					count.value ++
+				}else{
+					message.value = error
+				}		
+
+			}
+			//Return the methods I am going to use in the HTML
+			return {
+
+				message,
+				count,
+				addExclamationPoints
+
+			}
+		}
+		
+	}).mount("#app")
+	//mount relates the app I am creating with the div app in the HTML to use it for the app.
+
+</script>
+
+
+</body>
+
+
+
+</html>
